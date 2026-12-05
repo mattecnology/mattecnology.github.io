@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futbol 2048 — Top Birleştirme ve Stadyum Bulmaca Oyunu | MAT Teknoloji</title>
+  <meta
+    name="description"
+    content="Futbol 2048: Aynı futbol taşlarını kaydırıp birleştirin, Dünya Kupası 2026 Altın Top modunda kombolar yapın, 4 taktik güçlendirici ve 9 lig kariyeriyle şampiyon olun."
+  >
+  <link rel="canonical" href="https://mattecnology.github.io/futbol-2048/">
+  <meta property="og:title" content="Futbol 2048 — Top Birleştirme Bulmacası">
+  <meta
+    property="og:description"
+    content="6 oyun modu, 22 dil desteği, çevrimdışı oynanış, günlük görevler, 9 lig kariyer sistemi ve global sıralama."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mattecnology.github.io/futbol-2048/">
+  <style>
+    @layer base, components;
+
+    :root {
+      --color-pitch-top: #1b6533;
+      --color-pitch-mid: #0d361b;
+      --color-pitch-deep: #05180c;
+      --color-surface: rgb(8 34 17 / 86%);
+      --color-surface-strong: rgb(5 24 12 / 94%);
+      --color-border: rgb(255 255 255 / 16%);
+      --color-border-accent: rgb(244 197 66 / 45%);
+      --color-text: #f7faf7;
+      --color-text-muted: #cbe0d0;
+      --color-accent: #f4c542;
+      --color-accent-ink: #12210b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-inline: 960px;
+      color-scheme: dark;
+    }
+
+    @layer base {
+      html {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100svh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.6;
+        color: var(--color-text);
+        background: radial-gradient(ellipse at top, var(--color-pitch-top) 0%, var(--color-pitch-mid) 52%, var(--color-pitch-deep) 100%);
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin-block: 0;
+      }
+
+      a {
+        color: var(--color-accent);
+        text-underline-offset: 3px;
+      }
+
+      :where(a:any-link, button):focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+    }
+
+    @layer components {
+      .skip-link {
+        position: absolute;
+        inset-block-start: -100px;
+        inset-inline-start: 16px;
+        z-index: 100;
+        padding-block: 10px;
+        padding-inline: 16px;
+        border-radius: 8px;
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        inset-block-start: 16px;
+      }
+
+      .container {
+        max-inline-size: var(--max-inline);
+        margin-inline: auto;
+        padding-inline: clamp(16px, 4vw, 28px);
+      }
+
+      .site-header {
+        border-block-end: 1px solid var(--color-border);
+        background: rgb(5 24 12 / 72%);
+      }
+
+      .header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-block: 14px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 1.15rem;
+        color: var(--color-text);
+        text-decoration: none;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+        padding-inline: 12px;
+        border-radius: 10px;
+        color: var(--color-text-muted);
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        background: rgb(255 255 255 / 10%);
+        color: var(--color-text);
+      }
+
+      .hero {
+        padding-block: clamp(28px, 6vw, 56px) 28px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding-block: 5px;
+        padding-inline: 12px;
+        border-radius: 999px;
+        border: 1px solid var(--color-border-accent);
+        background: rgb(244 197 66 / 14%);
+        color: var(--color-accent);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        line-height: 1.12;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-accent {
+        color: var(--color-accent);
+      }
+
+      .hero-lead {
+        max-inline-size: 66ch;
+        font-size: 1.06rem;
+        color: var(--color-text-muted);
+      }
+
+      .cta-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-block-start: 4px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-block-size: 46px;
+        padding-block: 10px;
+        padding-inline: 20px;
+        border-radius: var(--radius-md);
+        font-weight: 800;
+        text-decoration: none;
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+
+      .btn-primary {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        border: 2px solid var(--color-accent);
+      }
+
+      .btn-secondary {
+        background: var(--color-surface);
+        color: var(--color-text);
+        border: 2px solid var(--color-border-accent);
+      }
+
+      .btn-primary:hover,
+      .btn-secondary:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .section {
+        padding-block: 24px;
+      }
+
+      .section-title {
+        font-size: 1.45rem;
+        font-weight: 900;
+        color: var(--color-accent);
+        margin-block-end: 14px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 14px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        display: grid;
+        gap: 8px;
+        align-content: start;
+      }
+
+      .card-accent {
+        border-color: var(--color-border-accent);
+        background: var(--color-surface-strong);
+      }
+
+      .card-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--color-text);
+      }
+
+      .card-body {
+        font-size: 0.94rem;
+        color: var(--color-text-muted);
+      }
+
+      .tier-track {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tier-chip {
+        padding-block: 6px;
+        padding-inline: 12px;
+        border-radius: 10px;
+        background: rgb(255 255 255 / 8%);
+        border: 1px solid var(--color-border);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .site-footer {
+        margin-block-start: 32px;
+        border-block-start: 1px solid var(--color-border);
+        background: var(--color-surface-strong);
+        padding-block: 24px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .nav-link,
+      .btn-primary,
+      .btn-secondary {
+        transition: none;
+      }
+
+      .btn-primary:hover,
+      .btn-secondary:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">İçeriğe atla</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <svg role="img" width="34" height="34" viewBox="0 0 64 64">
+          <title>Futbol 2048</title>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d361b" stroke="#f4c542" stroke-width="3" />
+          <circle cx="32" cy="32" r="18" fill="#ffffff" />
+          <polygon points="32,20 39,26 36,35 28,35 25,26" fill="#0d361b" />
+          <circle cx="32" cy="32" r="18" fill="none" stroke="#1b6533" stroke-width="2" />
+        </svg>
+        <span>Futbol 2048</span>
+      </a>
+
+      <nav aria-label="Ana gezinme">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#modlar">Oyun Modları</a></li>
+          <li><a class="nav-link" href="#gucler">Güçlendiriciler</a></li>
+          <li><a class="nav-link" href="#english" lang="en">English</a></li>
+          <li><a class="nav-link" href="privacy.html">Gizlilik Politikası</a></li>
+          <li><a class="nav-link" href="terms.html">Hizmet Şartları</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="badge-row">
+          <span class="pill"><span aria-hidden="true">⚽</span> v2.0.0 — Dünya Kupası 2026 Güncellemesi</span>
+          <span class="pill"><span aria-hidden="true">🌍</span> 22 Dil Desteği</span>
+          <span class="pill"><span aria-hidden="true">📶</span> Çevrimdışı Oynanabilir</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">
+          Sahaya Çık, Topları Birleştir, <span class="hero-accent">Şampiyon (2048)</span> Ol!
+        </h1>
+
+        <p class="hero-lead">
+          Futbol tutkusunu stratejik 2048 bulmaca mekanikleriyle birleştiren <strong>Futbol 2048</strong> ile
+          başlama vuruşundan Dünya Kupası'na uzanan yolculuğa çıkın. 6 farklı mod, 3×3 / 4×4 / 5×5 tahta
+          boyutları, kombo çarpanları, taktik güçlendiriciler ve 9 lig kariyer sistemi sizi bekliyor.
+        </p>
+
+        <div class="cta-group">
+          <a
+            class="btn-primary"
+            href="https://play.google.com/store/apps/details?id=com.futbol2048.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">▶</span> Google Play'den İndir
+          </a>
+          <a class="btn-secondary" href="privacy.html">Gizlilik Politikası</a>
+          <a class="btn-secondary" href="terms.html">Hizmet Şartları</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tiers-heading">
+        <h2 id="tiers-heading" class="section-title">Başlama Vuruşundan Kupa Yolculuğuna</h2>
+        <ul class="tier-track" role="list">
+          <li class="tier-chip">2 • Top</li>
+          <li class="tier-chip">4 • Pas</li>
+          <li class="tier-chip">8 • Şut</li>
+          <li class="tier-chip">16 • Gol</li>
+          <li class="tier-chip">32 • Hat-trick</li>
+          <li class="tier-chip">64 • Süper Gol</li>
+          <li class="tier-chip">128 • Kaptan</li>
+          <li class="tier-chip">256 • Efsane</li>
+          <li class="tier-chip">512 • Ballon d'Or</li>
+          <li class="tier-chip">1024 • Final</li>
+          <li class="tier-chip">2048 • Şampiyon</li>
+          <li class="tier-chip">4096 • Dünya Kupası</li>
+        </ul>
+      </section>
+
+      <section id="modlar" class="section" aria-labelledby="modes-heading">
+        <h2 id="modes-heading" class="section-title">6 Farklı Oyun Modu</h2>
+        <ul class="grid" role="list">
+          <li class="card card-accent">
+            <h3 class="card-title"><span aria-hidden="true">🏆</span> Dünya Kupası 2026</h3>
+            <p class="card-body">Her 2 hamlede bir Altın Top doğar; birleştiğinde +%50 ekstra puan kazandırır.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">⚽</span> Klasik Mod</h3>
+            <p class="card-body">3 geri alma hakkı ile 3×3, 4×4 veya 5×5 sahalarda saf 2048 taktiği.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">📅</span> Günlük Maç</h3>
+            <p class="card-body">Tüm dünyayla aynı tohumlanmış (seeded) tahtada günde bir kez yarışın.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">⏱️</span> Zamanlı Mod</h3>
+            <p class="card-body">3 dakikalık kronometreye karşı en yüksek skoru toplayın.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">🔥</span> Hardcore Mod</h3>
+            <p class="card-body">Geri alma hakkı olmadan gerçek ustalık sınavı.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">🌿</span> Zen Modu</h3>
+            <p class="card-body">Kaybetme baskısı olmadan sınırsız ve rahatlatıcı antrenman.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="gucler" class="section" aria-labelledby="features-heading">
+        <h2 id="features-heading" class="section-title">Taktik Güçlendiriciler ve İlerleme Sistemi</h2>
+        <ul class="grid" role="list">
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">💣</span> Bomba, Karıştır, Takas ve 2x Yükselt</h3>
+            <p class="card-body">Zor anlarda sahayı temizleyin, taşların yerini değiştirin veya seçtiğiniz bir taşı doğrudan bir üst seviyeye yükseltin.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">🎖️</span> 9 Lig Kariyer &amp; Günlük Görevler</h3>
+            <p class="card-body">Her maçtan XP kazanın, üst liglere yükselerek altın ve yeni stadyum/top kaplamaları açın.</p>
+          </li>
+          <li class="card">
+            <h3 class="card-title"><span aria-hidden="true">☁️</span> Global Sıralama &amp; Bulut Kayıt</h3>
+            <p class="card-body">İsteğe bağlı takma ad ile skorunuzu dünya sıralamasına gönderin ve PIN korumalı bulut yedekleme ile ilerlemenizi taşıyın.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="english" class="section" lang="en" aria-labelledby="en-heading">
+        <h2 id="en-heading" class="section-title">About Futbol 2048 (English)</h2>
+        <div class="card">
+          <p class="card-body">
+            <strong>Futbol 2048</strong> (<code>com.futbol2048.app</code>) is an offline-friendly football merge
+            puzzle game developed by <strong>MAT Teknoloji / MAT Technology Ltd.</strong> Swipe matching football
+            tiles from Kickoff (2) to Champion (2048) and World Cup (4096) across 6 modes including World Cup
+            2026 Golden Ball mode, 4 tactical power-ups, 9 career leagues, 22 languages, and optional global
+            leaderboards.
+          </p>
+          <p class="card-body">
+            Support &amp; Data Requests: <a href="mailto:matteknolojiltd@gmail.com">matteknolojiltd@gmail.com</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MAT Technology Ltd. (MAT Teknoloji)</strong> — <code>com.futbol2048.app</code> •
+        <a href="mailto:matteknolojiltd@gmail.com">matteknolojiltd@gmail.com</a>
+      </div>
+      <ul class="footer-links" role="list">
+        <li><a href="privacy.html">Gizlilik Politikası / Privacy Policy</a></li>
+        <li><a href="terms.html">Hizmet Şartları / Terms of Service</a></li>
+        <li><a href="../app-ads.txt">app-ads.txt</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

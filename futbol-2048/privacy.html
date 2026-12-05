@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizlilik Politikası / Privacy Policy — Futbol 2048</title>
+  <meta
+    name="description"
+    content="Futbol 2048 (com.futbol2048.app) Gizlilik Politikası: yerel kayıt, isteğe bağlı global sıralama, bulut kayıt, Google AdMob (UMP/GDPR) ve Google Play Billing bilgilendirmesi."
+  >
+  <link rel="canonical" href="https://mattecnology.github.io/futbol-2048/privacy.html">
+  <style>
+    @layer base, components;
+
+    :root {
+      --color-pitch-top: #1b6533;
+      --color-pitch-mid: #0d361b;
+      --color-pitch-deep: #05180c;
+      --color-surface: rgb(8 34 17 / 86%);
+      --color-border: rgb(255 255 255 / 16%);
+      --color-text: #f7faf7;
+      --color-text-muted: #cbe0d0;
+      --color-accent: #f4c542;
+      color-scheme: dark;
+    }
+
+    @layer base {
+      html {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100svh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.65;
+        color: var(--color-text);
+        background: radial-gradient(ellipse at top, var(--color-pitch-top) 0%, var(--color-pitch-mid) 55%, var(--color-pitch-deep) 100%);
+      }
+
+      h1,
+      h2,
+      p,
+      ul {
+        margin-block: 0;
+      }
+
+      a {
+        color: var(--color-accent);
+        text-underline-offset: 3px;
+      }
+
+      :where(a:any-link):focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+    }
+
+    @layer components {
+      .skip-link {
+        position: absolute;
+        inset-block-start: -100px;
+        inset-inline-start: 16px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--color-accent);
+        color: #12210b;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .skip-link:focus {
+        inset-block-start: 16px;
+      }
+
+      .container {
+        max-inline-size: 760px;
+        margin-inline: auto;
+        padding-block: 28px 48px;
+        padding-inline: clamp(16px, 4vw, 28px);
+      }
+
+      .top-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-block-end: 20px;
+      }
+
+      .top-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 44px;
+        font-weight: 700;
+      }
+
+      .article-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 18px;
+        padding: clamp(20px, 4vw, 32px);
+        display: grid;
+        gap: 20px;
+      }
+
+      .page-title {
+        font-size: clamp(1.75rem, 4vw, 2.3rem);
+        font-weight: 900;
+        color: var(--color-accent);
+        line-height: 1.2;
+      }
+
+      .meta-date {
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+      }
+
+      .policy-section {
+        display: grid;
+        gap: 8px;
+      }
+
+      .policy-section h2 {
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: var(--color-accent);
+      }
+
+      .policy-section p,
+      .policy-section li {
+        font-size: 0.96rem;
+        color: var(--color-text-muted);
+      }
+
+      .policy-section ul {
+        padding-inline-start: 20px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .divider {
+        border: 0;
+        border-block-start: 1px solid var(--color-border);
+        margin-block: 8px;
+      }
+
+      .site-footer {
+        margin-block-start: 24px;
+        font-size: 0.9rem;
+        color: var(--color-text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">İçeriğe atla</a>
+
+  <div class="container">
+    <header>
+      <nav class="top-nav" aria-label="Sayfa gezinmesi">
+        <a href="./">← Futbol 2048 Ana Sayfa</a>
+        <a href="terms.html">Hizmet Şartları</a>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <article class="article-card">
+        <div>
+          <h1 class="page-title">Gizlilik Politikası — Futbol 2048</h1>
+          <p class="meta-date">Son güncelleme: 5 Aralık 2026 — MAT Technology Ltd. (<code>com.futbol2048.app</code>)</p>
+        </div>
+
+        <section class="policy-section">
+          <h2>1. Genel Bakış</h2>
+          <p>
+            Futbol 2048'i oynamak için hesap açmanız veya gerçek ad, e-posta ya da telefon numarası paylaşmanız
+            gerekmez. Oyun durumunuz öncelikle kendi cihazınızda saklanır; yalnızca isteğe bağlı çevrimiçi
+            özellikleri (Global Sıralama ve Bulut Kayıt) kullandığınızda veya mobil reklamlar gösterildiğinde
+            ilgili hizmet sağlayıcılarla teknik veriler paylaşılır.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>2. Cihazda Saklanan Veriler</h2>
+          <p>
+            Oyun devamlılığı için cihazınızda tahta durumu, skorlar, günlük görevler, başarımlar, kariyer XP,
+            altın/tema tercihleri, dil seçimi ve satın alma hakları yerel depolama alanında (<code>localStorage</code>)
+            saklanır. Uygulama verilerini veya tarayıcı önbelleğini temizleyerek bu verileri dilediğiniz an
+            silebilirsiniz.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>3. İsteğe Bağlı Bulut Hizmetleri</h2>
+          <ul>
+            <li>
+              <strong>Global Sıralama:</strong> Kendi isteğinizle takma ad belirlediğinizde maç sonu skorunuz,
+              oyun modu, tahta boyutu, hamle sayısı ve süreniz global liderlik tablosuna gönderilir.
+            </li>
+            <li>
+              <strong>Bulut Kayıt:</strong> Seçtiğiniz takma ad ve PIN ile ilerlemenizi yedekleyebilirsiniz. PIN
+              değeriniz cihazda SHA-256 ile özetlenerek (hash) işlenir; düz metin olarak saklanmaz.
+            </li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h2>4. Reklamlar ve Rıza Yönetimi (Google AdMob &amp; UMP/GDPR)</h2>
+          <p>
+            Android uygulamasında Google AdMob üzerinden banner, maç arası geçiş (interstitial) ve isteğe bağlı
+            ödüllü (rewarded / rewarded interstitial) reklamlar gösterilebilir. Google AdMob; reklam sunumu,
+            sahtecilik önleme ve performans ölçümü için cihaz reklam kimliği (Advertising ID), IP tabanlı yaklaşık
+            konum ve etkileşim sinyallerini işleyebilir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki
+            kullanıcılara Google UMP rıza formu sunulur; tercihlerinizi uygulama içi
+            <em>Ayarlar → Reklam Gizlilik Tercihi</em> menüsünden istediğiniz zaman güncelleyebilirsiniz.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>5. Uygulama İçi Satın Almalar</h2>
+          <p>
+            Reklamları kaldırma veya dijital paket satın alımları Google Play Faturalandırma (Google Play Billing)
+            altyapısı üzerinden yürütülür. Ödeme kartı veya banka bilgileriniz tarafımızca görülmez ve saklanmaz.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h2>6. Çocukların Gizliliği ve Veri Silme Talepleri</h2>
+          <p>
+            Bilerek 13 yaş altındaki çocuklardan kişisel veri toplamıyoruz. Global sıralama veya bulut kaydınızda
+            yer alan takma ada bağlı kayıtların silinmesini talep etmek için
+            <a href="mailto:matteknolojiltd@gmail.com">matteknolojiltd@gmail.com</a> adresinden bizimle iletişime
+            geçebilirsiniz.
+          </p>
+        </section>
+
+        <hr class="divider">
+
+        <div lang="en">
+          <section class="policy-section">
+            <h2>Privacy Policy (English Summary)</h2>
+            <p>
+              <strong>Futbol 2048</strong> (<code>com.futbol2048.app</code>, operated by MAT Technology Ltd.) stores
+              core game progress locally on your device without requiring registration. Optional Global
+              Leaderboard and Cloud Save features store your chosen nickname, game metrics, and a device-side
+              SHA-256 hash of your backup PIN via Supabase.
+            </p>
+            <p>
+              The Android app displays Google AdMob banner, interstitial, and optional rewarded ads. Google AdMob
+              may process the Advertising ID, approximate IP-derived location, and ad diagnostic signals; EEA, UK,
+              and Swiss players are presented with a Google UMP consent dialog and can change preferences under
+              <em>Settings → Ad Privacy Settings</em>.
+            </p>
+            <p>
+              For data deletion or privacy questions, contact
+              <a href="mailto:matteknolojiltd@gmail.com">matteknolojiltd@gmail.com</a>.
+            </p>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <a href="./">Futbol 2048</a>
+      <a href="terms.html">Hizmet Şartları</a>
+      <a href="mailto:matteknolojiltd@gmail.com">matteknolojiltd@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
