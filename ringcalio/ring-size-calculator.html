@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Calculate your international ring size from inner diameter (mm) or inner circumference (mm) across 19 regional standards.">
+  <title>Ring Size Calculator (Diameter & Circumference mm) | RingCalio</title>
+  <link rel="canonical" href="https://mattecnology.github.io/ringcalio/ring-size-calculator.html">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/ring-data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>RingCalio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ring-size-calculator.html" aria-current="page">Calculator</a></li>
+          <li><a href="ring-size-chart.html">Size Chart</a></li>
+          <li><a href="ring-size-conversion.html">Converter</a></li>
+          <li><a href="how-to-measure-ring-size.html">Measure Guide</a></li>
+          <li><a href="how-to-calibrate-screen.html">Calibration</a></li>
+          <li><a href="printable-ring-sizer.html">Printable PDF</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <h1>Ring Size Calculator (mm &rarr; 19 Global Standards)</h1>
+    <p>Enter either your measured <strong>inner diameter (mm)</strong> or <strong>inner circumference (mm)</strong> below. Calculations execute 100% locally in your browser using the exact RingCalio dataset (<code>v2026.12.1</code>).</p>
+
+    <div class="card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="calc-diameter-mm">Inner Diameter (mm)</label>
+          <input id="calc-diameter-mm" type="number" step="0.05" min="10.0" max="35.0" value="17.35" inputmode="decimal">
+          <span class="field-hint">Typical adult range: 14.0 mm – 23.0 mm</span>
+        </div>
+        <div class="field">
+          <label for="calc-circumference-mm">Inner Circumference (mm)</label>
+          <input id="calc-circumference-mm" type="number" step="0.1" min="31.4" max="110.0" value="54.5" inputmode="decimal">
+          <span class="field-hint">Calculated from C = &pi; &times; D</span>
+        </div>
+      </div>
+      <p id="calc-error" class="error-text" role="alert" aria-live="polite"></p>
+      <div class="result-highlight" aria-live="polite">
+        <strong id="calc-summary">Loading...</strong>
+      </div>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="calc-table-cap" class="table-wrapper">
+      <table>
+        <caption id="calc-table-cap">Matching Sizes Across 19 International Standards</caption>
+        <thead>
+          <tr>
+            <th scope="col">Country / Standard</th>
+            <th scope="col">Closest Ring Size</th>
+            <th scope="col">Reference Basis</th>
+          </tr>
+        </thead>
+        <tbody id="calc-results-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>RingCalio — MAT Technology</strong>
+        <p class="field-hint">Measure. Calibrate. Find your fit. 100% offline core measurement on Android.</p>
+      </div>
+      <div>
+        <strong>Tools &amp; Guides</strong>
+        <ul class="footer-list">
+          <li><a href="ring-size-calculator.html">Ring Size Calculator</a></li>
+          <li><a href="ring-size-chart.html">19-Region Size Chart</a></li>
+          <li><a href="ring-size-conversion.html">Country Size Converter</a></li>
+          <li><a href="how-to-calibrate-screen.html">Screen Calibration Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Trust &amp; Legal</strong>
+        <ul class="footer-list">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use &amp; Disclaimer</a></li>
+          <li><a href="faq.html">Frequently Asked Questions</a></li>
+          <li><a href="contact.html">Support &amp; Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

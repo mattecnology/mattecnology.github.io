@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Learn why Android firmware xdpi/ydpi can be inaccurate and how RingCalio uses ISO/IEC 7810 ID-1 bank card geometry without a camera.">
+  <title>How Dual-Axis Screen Calibration Works | RingCalio</title>
+  <link rel="canonical" href="https://mattecnology.github.io/ringcalio/how-to-calibrate-screen.html">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>RingCalio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ring-size-calculator.html">Calculator</a></li>
+          <li><a href="ring-size-chart.html">Size Chart</a></li>
+          <li><a href="ring-size-conversion.html">Converter</a></li>
+          <li><a href="how-to-measure-ring-size.html">Measure Guide</a></li>
+          <li><a href="how-to-calibrate-screen.html" aria-current="page">Calibration</a></li>
+          <li><a href="printable-ring-sizer.html">Printable PDF</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <h1>How Physical Screen Calibration Works</h1>
+    <p>Physical pixel pitch is the single most common failure point in mobile ruler and ring sizer apps. When Android reports inaccurate <code>xdpi</code> or <code>ydpi</code> values (such as rounded 420 or 480 density buckets), uncalibrated circles can drift by a full ring size.</p>
+
+    <section class="card">
+      <h2>Three-Layer Calibration Architecture</h2>
+      <ol>
+        <li><strong>Layer A (Physical User Calibration):</strong> You match on-screen alignment guides directly against an ISO/IEC 7810 ID-1 card (<code>85.60 &times; 53.98 mm</code>), a physical millimeter ruler, or a custom known-size object. Both X and Y axes are calibrated independently.</li>
+        <li><strong>Layer B (Offline 22-Device OEM Database):</strong> Before you calibrate, RingCalio checks its local reference table of 22 common OEM displays to reduce gross firmware errors while clearly warning that physical calibration is pending.</li>
+        <li><strong>Layer C (System Fallback &amp; Sanity Clamping):</strong> If a model is unrecognized, Android's <code>DisplayMetrics</code> is bounded with aspect-ratio checks and marked explicitly as an <em>Unverified Auto Estimate</em>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Automatic Calibration Invalidation</h2>
+      <p>To prevent silent errors, RingCalio automatically invalidates stored calibrations whenever screen resolution, OS display density (zoom), orientation axis swap, device model, or external/foldable display ID changes.</p>
+      <p><strong>Privacy Guarantee:</strong> RingCalio never opens your camera, never photographs your card, and never reads chip, NFC, or magnetic stripe data.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>RingCalio — MAT Technology</strong>
+        <p class="field-hint">Measure. Calibrate. Find your fit. 100% offline core measurement on Android.</p>
+      </div>
+      <div>
+        <strong>Tools &amp; Guides</strong>
+        <ul class="footer-list">
+          <li><a href="ring-size-calculator.html">Ring Size Calculator</a></li>
+          <li><a href="ring-size-chart.html">19-Region Size Chart</a></li>
+          <li><a href="ring-size-conversion.html">Country Size Converter</a></li>
+          <li><a href="how-to-calibrate-screen.html">Screen Calibration Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Trust &amp; Legal</strong>
+        <ul class="footer-list">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use &amp; Disclaimer</a></li>
+          <li><a href="faq.html">Frequently Asked Questions</a></li>
+          <li><a href="contact.html">Support &amp; Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

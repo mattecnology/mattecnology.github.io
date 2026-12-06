@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mattecnology.github.io/ringcalio/sitemap.xml
